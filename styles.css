@@ -1,0 +1,257 @@
+:root {
+  --paper: #e7e9ee;
+  --ink: #14161c;
+  --muted: #5c6370;
+  --line: #c8ccd6;
+  --code: #f6f7f9;
+  --hit: #e23b2f;
+  --font: "Source Sans 3", "Avenir Next", "Segoe UI", sans-serif;
+  --display: "Syne", "Avenir Next", "Trebuchet MS", sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", menlo, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+main {
+  width: min(38rem, calc(100% - 40px));
+  margin: 0 auto;
+  padding: 48px 0 80px;
+}
+
+header h1 {
+  margin: 18px 0 0;
+  font-family: var(--display);
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+}
+
+.lede {
+  max-width: 34em;
+  margin: 14px 0 0;
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  gap: 18px;
+  margin: 14px 0 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--hit);
+}
+
+.mark {
+  display: block;
+  width: 148px;
+  height: 148px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background-color: var(--ink);
+  cursor: pointer;
+  -webkit-mask: url("icon.png") center / contain no-repeat;
+  mask: url("icon.png") center / contain no-repeat;
+  font-size: 0;
+  color: transparent;
+  transition: background-color 160ms linear;
+}
+
+.mark:hover,
+.mark:active {
+  background-color: var(--ink);
+  color: transparent;
+}
+
+.mark.is-hit,
+.mark.is-hit:hover,
+.mark.is-hit:active {
+  background-color: var(--hit);
+  transition: none;
+}
+
+section {
+  margin-top: 44px;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+section p {
+  margin: 0 0 16px;
+}
+
+.try {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 16px;
+}
+
+.try p {
+  margin: 0;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--ink);
+  font: 600 1rem/1 var(--font);
+  cursor: pointer;
+}
+
+button:hover {
+  background: #d9dce3;
+}
+
+button:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.slider-try {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 16px;
+  align-items: center;
+}
+
+input[type="range"] {
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  height: 28px;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"]:focus {
+  outline: none;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--ink);
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  border: 0;
+  background: var(--ink);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper);
+}
+
+pre {
+  margin: 0;
+  padding: 16px 18px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  background: var(--code);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.92em;
+}
+
+pre code {
+  font-size: inherit;
+}
+
+.k {
+  color: #1d4e89;
+}
+
+.s {
+  color: #8a3d12;
+}
+
+.n {
+  color: #0f6b4c;
+}
+
+.f {
+  color: var(--ink);
+}
+
+.error {
+  margin-top: 28px;
+  color: var(--hit);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  main {
+    width: min(38rem, calc(100% - 32px));
+    padding-top: 28px;
+  }
+
+  header h1 {
+    font-size: 2.6rem;
+  }
+
+  .mark {
+    width: 120px;
+    height: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mark {
+    transition: none;
+  }
+}

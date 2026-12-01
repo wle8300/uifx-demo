@@ -1,1 +1,105 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"/><link rel="shortcut icon" href="/uifx-demo/favicon.ico"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#000000"/><style>body{background:#ddd}</style><link rel="manifest" href="/uifx-demo/manifest.json"/><title>uifx</title><link href="/uifx-demo/static/css/main.34de6062.chunk.css" rel="stylesheet"></head><body><noscript>You need to enable JavaScript to run this app.</noscript><div id="root"></div><script>!function(l){function e(e){for(var r,t,n=e[0],o=e[1],u=e[2],f=0,i=[];f<n.length;f++)t=n[f],p[t]&&i.push(p[t][0]),p[t]=0;for(r in o)Object.prototype.hasOwnProperty.call(o,r)&&(l[r]=o[r]);for(s&&s(e);i.length;)i.shift()();return c.push.apply(c,u||[]),a()}function a(){for(var e,r=0;r<c.length;r++){for(var t=c[r],n=!0,o=1;o<t.length;o++){var u=t[o];0!==p[u]&&(n=!1)}n&&(c.splice(r--,1),e=f(f.s=t[0]))}return e}var t={},p={1:0},c=[];function f(e){if(t[e])return t[e].exports;var r=t[e]={i:e,l:!1,exports:{}};return l[e].call(r.exports,r,r.exports,f),r.l=!0,r.exports}f.m=l,f.c=t,f.d=function(e,r,t){f.o(e,r)||Object.defineProperty(e,r,{enumerable:!0,get:t})},f.r=function(e){"undefined"!=typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},f.t=function(r,e){if(1&e&&(r=f(r)),8&e)return r;if(4&e&&"object"==typeof r&&r&&r.__esModule)return r;var t=Object.create(null);if(f.r(t),Object.defineProperty(t,"default",{enumerable:!0,value:r}),2&e&&"string"!=typeof r)for(var n in r)f.d(t,n,function(e){return r[e]}.bind(null,n));return t},f.n=function(e){var r=e&&e.__esModule?function(){return e.default}:function(){return e};return f.d(r,"a",r),r},f.o=function(e,r){return Object.prototype.hasOwnProperty.call(e,r)},f.p="/uifx-demo/";var r=window.webpackJsonp=window.webpackJsonp||[],n=r.push.bind(r);r.push=e,r=r.slice();for(var o=0;o<r.length;o++)e(r[o]);var s=n;a()}([])</script><script src="/uifx-demo/static/js/2.3e9ed016.chunk.js"></script><script src="/uifx-demo/static/js/main.3c620807.chunk.js"></script></body></html>
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>uifx</title>
+    <meta
+      name="description"
+      content="A small library for interface sounds. Decode a click once, then play it from memory."
+    />
+    <meta name="theme-color" content="#E7E9EE" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Source+Sans+3:wght@400;600&family=Syne:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <button class="mark" id="mark" type="button">
+          Play the click
+        </button>
+        <h1>uifx</h1>
+        <p class="lede">
+          Sounds for clicks, toggles, and sliders. Each file is decoded once,
+          then played from memory.
+        </p>
+        <p class="links">
+          <a href="https://github.com/wle8300/uifx">GitHub</a>
+          <a href="https://www.npmjs.com/package/uifx">npm</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>Install</h2>
+        <pre><code>npm install uifx</code></pre>
+      </section>
+
+      <section>
+        <h2>A button</h2>
+        <p>
+          The click plays immediately. Quieter uses a lower volume for that
+          one play, then the next click is back to normal.
+        </p>
+        <div class="try">
+          <button id="signup" type="button">Signup</button>
+          <button id="quiet" type="button">Quieter</button>
+          <p id="count">Pressed 0 times</p>
+        </div>
+        <pre><code><span class="k">import</span> UIfx <span class="k">from</span> <span class="s">'uifx'</span>
+<span class="k">import</span> beepMp3 <span class="k">from</span> <span class="s">'./sounds/beep.mp3'</span>
+
+<span class="k">const</span> beep = <span class="k">new</span> <span class="f">UIfx</span>(beepMp3)
+
+signup.addEventListener(<span class="s">'click'</span>, () =&gt; {
+  beep.play()
+})
+
+quiet.addEventListener(<span class="s">'click'</span>, () =&gt; {
+  beep.play(<span class="n">0.25</span>)
+})</code></pre>
+      </section>
+
+      <section>
+        <h2>A slider</h2>
+        <p>
+          Dragging plays a short tick. <code>throttleMs</code> drops the ticks
+          that land too close together, so a fast drag does not buzz.
+        </p>
+        <div class="try slider-try">
+          <input
+            id="slider"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="Drag to play a tick"
+          />
+          <p id="slider-value">0</p>
+        </div>
+        <pre><code><span class="k">import</span> UIfx <span class="k">from</span> <span class="s">'uifx'</span>
+<span class="k">import</span> tickMp3 <span class="k">from</span> <span class="s">'./sounds/tick.mp3'</span>
+
+<span class="k">const</span> tick = <span class="k">new</span> <span class="f">UIfx</span>(tickMp3, {
+  volume: <span class="n">0.4</span>,
+  throttleMs: <span class="n">50</span>,
+})
+
+slider.addEventListener(<span class="s">'input'</span>, () =&gt; {
+  tick.play()
+})</code></pre>
+      </section>
+
+      <p class="error" id="error" hidden></p>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
