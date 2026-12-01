@@ -26,7 +26,7 @@ body {
 main {
   width: min(38rem, calc(100% - 40px));
   margin: 0 auto;
-  padding: 48px 0 80px;
+  padding: 48px 0 64px;
 }
 
 header h1 {
@@ -227,6 +227,16 @@ pre code {
 .error {
   margin-top: 28px;
   color: var(--hit);
+}
+
+footer {
+  margin-top: 56px;
+}
+
+footer p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
 }
 
 :focus-visible {
