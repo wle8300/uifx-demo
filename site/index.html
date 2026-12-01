@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>uifx</title>
+    <meta
+      name="description"
+      content="A small library for interface sounds. Decode a click once, then play it from memory."
+    />
+    <meta name="theme-color" content="#E7E9EE" />
+    <link rel="icon" href="favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Source+Sans+3:wght@400;600&family=Syne:wght@700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <button class="mark" id="mark" type="button">
+          Play the click
+        </button>
+        <h1>uifx</h1>
+        <p class="lede">
+          Sounds for clicks, toggles, and sliders. Each file is decoded once,
+          then played from memory.
+        </p>
+        <p class="links">
+          <a href="https://github.com/wle8300/uifx">GitHub</a>
+          <a href="https://www.npmjs.com/package/uifx">npm</a>
+        </p>
+      </header>
+
+      <section>
+        <h2>Install</h2>
+        <pre><code>npm install uifx</code></pre>
+      </section>
+
+      <section>
+        <h2>A button</h2>
+        <p>
+          The click plays immediately. Quieter uses a lower volume for that
+          one play, then the next click is back to normal.
+        </p>
+        <div class="try">
+          <button id="signup" type="button">Signup</button>
+          <button id="quiet" type="button">Quieter</button>
+          <p id="count">Pressed 0 times</p>
+        </div>
+        <pre><code><span class="k">import</span> UIfx <span class="k">from</span> <span class="s">'uifx'</span>
+<span class="k">import</span> beepMp3 <span class="k">from</span> <span class="s">'./sounds/beep.mp3'</span>
+
+<span class="k">const</span> beep = <span class="k">new</span> <span class="f">UIfx</span>(beepMp3)
+
+signup.addEventListener(<span class="s">'click'</span>, () =&gt; {
+  beep.play()
+})
+
+quiet.addEventListener(<span class="s">'click'</span>, () =&gt; {
+  beep.play(<span class="n">0.25</span>)
+})</code></pre>
+      </section>
+
+      <section>
+        <h2>A slider</h2>
+        <p>
+          Dragging plays a short tick. <code>throttleMs</code> drops the ticks
+          that land too close together, so a fast drag does not buzz.
+        </p>
+        <div class="try slider-try">
+          <input
+            id="slider"
+            type="range"
+            min="0"
+            max="100"
+            step="5"
+            value="0"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-label="Drag to play a tick"
+          />
+          <p id="slider-value">0</p>
+        </div>
+        <pre><code><span class="k">import</span> UIfx <span class="k">from</span> <span class="s">'uifx'</span>
+<span class="k">import</span> tickMp3 <span class="k">from</span> <span class="s">'./sounds/tick.mp3'</span>
+
+<span class="k">const</span> tick = <span class="k">new</span> <span class="f">UIfx</span>(tickMp3, {
+  volume: <span class="n">0.4</span>,
+  throttleMs: <span class="n">50</span>,
+})
+
+slider.addEventListener(<span class="s">'input'</span>, () =&gt; {
+  tick.play()
+})</code></pre>
+      </section>
+
+      <p class="error" id="error" hidden></p>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

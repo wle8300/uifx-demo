@@ -1,3 +1,8 @@
+Demo for [uifx](https://github.com/wle8300/uifx).
+
 https://wle8300.github.io/uifx-demo/
 
-Demo website for the sound effects library `UIfx` (https://github.com/wle8300/uifx)
+```shell
+npm start
+npm run deploy
+```
